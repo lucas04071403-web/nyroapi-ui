@@ -1,0 +1,13 @@
+{
+  "name": "sub2api_uienhance-ui-docs-rebuild",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A Sub2API-based UI rebuild with embedded documentation.",
+  "scripts": {
+    "docs:install": "npm --prefix docs install",
+    "docs:dev": "npm --prefix docs run docs:dev",
+    "docs:build": "npm --prefix docs run docs:build",
+    "frontend:build": "pnpm --dir frontend run build",
+    "build": "npm --prefix docs run docs:build && pnpm --dir frontend run build"
+  }
+}

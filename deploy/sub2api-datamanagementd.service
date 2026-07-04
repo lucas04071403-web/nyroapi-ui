@@ -1,0 +1,22 @@
+[Unit]
+Description=Sub2API Data Management Daemon
+After=network.target
+Wants=network.target
+
+[Service]
+Type=simple
+User=sub2api_uienhance
+Group=sub2api_uienhance
+WorkingDirectory=/opt/sub2api_uienhance
+ExecStart=/opt/sub2api_uienhance/datamanagementd \
+  -socket-path /tmp/sub2api_uienhance-datamanagement.sock \
+  -sqlite-path /var/lib/sub2api_uienhance/datamanagement/datamanagementd.db \
+  -version 1.0.0
+Restart=always
+RestartSec=5s
+LimitNOFILE=100000
+NoNewPrivileges=true
+PrivateTmp=false
+
+[Install]
+WantedBy=multi-user.target
